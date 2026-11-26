@@ -68,36 +68,50 @@
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
     /* ── NAV ── */
+    html { scroll-padding-top: 100px; }
     nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      backdrop-filter: blur(20px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
+      position: fixed; top: 14px; left: 50%; z-index: 100;
+      transform: translateX(-50%);
+      width: calc(100% - 2rem); max-width: 1100px;
+      height: 64px; padding: 0 0.6rem 0 0.7rem;
       display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
-      transition: background 0.35s, border-color 0.35s;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      transition: background 0.35s, border-color 0.35s, box-shadow 0.3s, top 0.3s;
     }
+    nav.scrolled { top: 10px; box-shadow: var(--shadow); border-color: rgba(0,201,167,0.18); }
     .nav-logo-img { display: flex; align-items: center; text-decoration: none; }
-    .nav-logo-img img { height: 44px; width: auto; object-fit: contain; border-radius: 8px; }
+    .nav-logo-img img {
+      height: 46px; width: 46px; object-fit: cover; border-radius: 50%;
+      border: 2px solid rgba(0,201,167,0.35);
+    }
 
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links {
+      display: flex; gap: 0.25rem; list-style: none;
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.3rem;
+    }
     .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem;
-      font-weight: 500; transition: color 0.3s; position: relative;
+      display: block; padding: 0.45rem 1rem; border-radius: 999px;
+      color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      transition: color 0.25s, background-color 0.25s;
     }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 2px; background: var(--accent); transition: width 0.3s;
+    .nav-links a:hover { color: var(--text); background: rgba(0,201,167,0.08); }
+    .nav-links a.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #00a88a);
+      box-shadow: 0 4px 14px rgba(0,201,167,0.3);
     }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links a:hover::after { width: 100%; }
 
     .nav-right { display: flex; align-items: center; gap: 1rem; }
 
     /* ── THEME TOGGLE ── */
     .theme-toggle {
-      width: 42px; height: 42px; border-radius: 10px;
+      width: 44px; height: 44px; border-radius: 50%;
       background: var(--toggle-bg); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; font-size: 1.1rem; color: var(--toggle-icon-color);
@@ -105,7 +119,12 @@
     }
     .theme-toggle:hover { transform: rotate(20deg) scale(1.1); }
 
-    .hamburger { display: none; cursor: pointer; color: var(--text); font-size: 1.4rem; }
+    .hamburger {
+      display: none; cursor: pointer; color: var(--text); font-size: 1.15rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--toggle-bg); border: 1px solid var(--border);
+      align-items: center; justify-content: center;
+    }
 
     /* ── HERO ── */
     .hero {
@@ -523,16 +542,19 @@
       .about-grid { grid-template-columns: 1fr; }
       .about-img-wrap { max-width: 340px; margin: 0 auto; }
       .contact-wrap { grid-template-columns: 1fr; }
-      nav { padding: 0 1.2rem; }
+      nav { height: 60px; }
+      .nav-logo-img img { height: 42px; width: 42px; }
       .nav-links { display: none; }
       .nav-links.open {
-        display: flex; flex-direction: column;
-        position: fixed; top: 68px; left: 0; right: 0;
-        background: var(--nav-mobile-bg); padding: 2rem;
-        border-bottom: 1px solid var(--border); gap: 1.5rem;
+        display: flex; flex-direction: column; gap: 0.3rem;
+        position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+        background: var(--nav-mobile-bg); padding: 0.6rem;
+        border: 1px solid var(--border); border-radius: 22px;
+        box-shadow: var(--shadow);
         backdrop-filter: blur(20px);
       }
-      .hamburger { display: block; }
+      .nav-links.open a { padding: 0.75rem 1.1rem; font-size: 0.95rem; }
+      .hamburger { display: flex; }
     }
     @media (max-width: 600px) {
       section { padding: 70px 1.2rem; }
@@ -1048,10 +1070,18 @@
   }));
 
   // ── NAVBAR SCROLL SHADOW ──
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').style.boxShadow =
-      window.scrollY > 20 ? 'var(--shadow)' : 'none';
-  });
+  const navbar = document.getElementById('navbar');
+  const navAnchors = [...navLinks.querySelectorAll('a')];
+  const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll() {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    // highlight the link for the section currently under the navbar
+    let current = -1;
+    sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= 120) current = i; });
+    navAnchors.forEach((a, i) => a.classList.toggle('active', i === current));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // ── FADE IN + SKILL BARS ──
   const observer = new IntersectionObserver((entries) => {

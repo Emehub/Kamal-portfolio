@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yacoub Mohammed Kamal-deen | IT Professional</title>
+  <title>Mohammed Kamal-deen Yacoub | Digital Marketer</title>
+  <meta name="description" content="Portfolio of Mohammed Kamal-deen Yacoub, a digital marketer working in SEO, content strategy, social media and paid advertising, with a background in IT." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
@@ -208,7 +209,7 @@
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       border-radius: 2px; margin-bottom: 3rem;
     }
-    .section-header { max-width: 560px; }
+    .section-header { max-width: 560px; margin-bottom: 2.5rem; }
     .section-header p { color: var(--muted); font-size: 1rem; line-height: 1.8; }
 
     /* ── BIO ── */
@@ -326,6 +327,62 @@
     .skill-bar-label { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
     .skill-bar-label span { font-size: 0.8rem; color: var(--muted); }
     .skill-bar-label .pct { color: var(--accent); font-weight: 600; }
+
+    .skill-card p:last-child { margin-bottom: 0; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; transition: all 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(0,201,167,0.25); box-shadow: var(--glow); }
+    .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+    .project-thumb { display: block; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+    .project-card.featured .project-thumb { aspect-ratio: auto; height: 100%; min-height: 280px; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s; }
+    .project-card.featured .project-thumb img { object-position: left top; }
+    .project-card:hover .project-thumb img { transform: scale(1.04); }
+    .project-body { padding: 1.6rem 1.8rem 1.8rem; display: flex; flex-direction: column; flex: 1; }
+    .project-kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    .project-body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin-bottom: 0.3rem; }
+    .project-client { color: var(--accent2); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.9rem; }
+    .project-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 0.9rem; }
+    .project-body p strong { color: var(--text); font-weight: 600; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.4rem; }
+    .project-tags span {
+      font-size: 0.75rem; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.7rem;
+    }
+    .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0.4rem 0 1.1rem; }
+    .result-stat { background: rgba(0,201,167,0.07); border: 1px solid rgba(0,201,167,0.18); border-radius: 10px; padding: 0.8rem 0.6rem; text-align: center; }
+    .result-stat .num { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--accent); display: block; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .result-stat .lbl { font-size: 0.72rem; color: var(--muted); line-height: 1.4; display: block; margin-top: 0.2rem; }
+    @media (max-width: 900px) {
+      .project-card.featured { grid-template-columns: 1fr; }
+      .project-card.featured .project-thumb { aspect-ratio: 16/9; min-height: 0; }
+    }
+    @media (max-width: 420px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .result-stats { grid-template-columns: 1fr; }
+    }
+
+    /* ── TOOLKIT ── */
+    #toolkit { background: var(--bg); }
+    .toolkit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .tool {
+      display: flex; align-items: center; gap: 0.8rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.95rem 1.1rem;
+      font-size: 0.92rem; font-weight: 500; transition: all 0.3s;
+    }
+    .tool:hover { border-color: rgba(0,201,167,0.3); transform: translateY(-3px); }
+    .tool i { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; background: rgba(0,201,167,0.1); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+
+    /* ── CERT LINKS ── */
+    .cert-links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
 
     /* ── EXPERIENCE ── */
     #experience { background: var(--bg2); }
@@ -495,6 +552,8 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#toolkit">Toolkit</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -515,19 +574,19 @@
     <div class="hero-text">
       <p class="greeting">Hello, I am</p>
       <h1>Yacoub Mohammed<br><span>Kamal-deen</span></h1>
-      <p class="hero-role">IT Professional &bull; Software Developer &bull; Data Analyst</p>
+      <p class="hero-role">Digital Marketer &bull; SEO &amp; Content Strategy &bull; Paid Advertising</p>
       <p class="hero-desc">
-        Skilled IT professional with expertise in software development, database systems, and data analysis.
-        Committed to building scalable solutions and optimizing data management for real-world impact.
+        I help businesses reach the right audience by combining creative content with data, technology
+        and problem-solving, drawing on my background in IT and software engineering.
       </p>
       <div class="hero-btns">
         <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
-        <a href="#experience" class="btn btn-outline"><i class="fas fa-briefcase"></i> My Work</a>
+        <a href="#projects" class="btn btn-outline"><i class="fas fa-briefcase"></i> View Projects</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years in IT</div></div>
-        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Companies</div></div>
-        <div class="stat"><div class="stat-num">5</div><div class="stat-label">Core Skills</div></div>
+        <div class="stat"><div class="stat-num">1.5M+</div><div class="stat-label">Simulated Impressions</div></div>
+        <div class="stat"><div class="stat-num">100/100</div><div class="stat-label">Stukent Score</div></div>
+        <div class="stat"><div class="stat-num">7</div><div class="stat-label">Work Samples</div></div>
       </div>
     </div>
     <div class="hero-image-wrap">
@@ -550,18 +609,18 @@
       </div>
       <div class="about-info fade-in">
         <div class="section-tag">About Me</div>
-        <h2 class="section-title">Passionate IT Professional<br>Driven by Innovation</h2>
+        <h2 class="section-title">A Digital Marketer<br>With a Technical Edge</h2>
         <div class="section-line"></div>
         <p>
-          I'm Mohammed Kamal-deen Yacoub, a digital creator and data analyst with two years of experience.
-          I specialize in summarizing large amounts of data and presenting it in clear, graphical formats.
-          I also have experience in coding and web design, and I'm now focusing on digital marketing and
-          content creation to help brands tell their story and engage their audiences.
+          Hi, I'm Mohammed Kamal-deen Yacoub, a digital marketer with experience in content strategy, keyword
+          research, SEO, and paid advertising. I enjoy understanding what makes people connect with brands and
+          using that knowledge to develop digital marketing strategies that help businesses reach the right audience.
         </p>
         <p>
-          I hold a Bachelor of Science in Information Technology from C.K. Tedam University, Navrongo, and a Professional
-          certification in Software Engineering from IPMC. My experience spans technical support, data-driven
-          decision-making, and graphic design across organizations such as CSIR-Food Research Institute and Navivessel Ltd.
+          My background in Information Technology and software engineering gives me a different perspective on
+          marketing, allowing me to combine creative thinking with data, technology, and problem-solving. I hold a
+          BSc in Information Technology from C.K. Tedam University, Navrongo, and have worked in IT support and data
+          analysis at CSIR&ndash;Food Research Institute and Navivessel Ltd.
         </p>
         <div class="about-details">
           <div class="detail-item">
@@ -620,51 +679,179 @@
       <div class="section-tag">What I Do</div>
       <h2 class="section-title">Key Skills &amp; Expertise</h2>
       <div class="section-line"></div>
-      <p>A blend of analytical and technical skills developed through hands-on experience and continuous learning.</p>
+      <p>Marketing skills built through hands-on projects, backed by a technical foundation in IT and data.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
-        <h3>Data Analysis &amp; Visualization</h3>
-        <p>Collecting, analyzing, and visualizing data to uncover insights and support informed decision-making.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">85%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+        <div class="skill-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+        <h3>SEO &amp; Keyword Research</h3>
+        <p>Finding the right keywords with SEMrush by weighing search volume, difficulty and intent, then turning them into an SEO plan that improves organic visibility.</p>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-database"></i></div>
-        <h3>Database Management</h3>
-        <p>Designing, implementing, and optimizing database systems for efficient data storage and retrieval.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">82%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+        <div class="skill-icon"><i class="fas fa-pen-nib"></i></div>
+        <h3>Content Strategy &amp; Copywriting</h3>
+        <p>Planning content around audience research and the customer journey, from social media copy and video scripts to SEO articles.</p>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-code"></i></div>
-        <h3>Programming</h3>
-        <p>Developing scalable software solutions using modern programming languages and best practices.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">78%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div>
+        <div class="skill-icon"><i class="fas fa-hashtag"></i></div>
+        <h3>Social Media Marketing</h3>
+        <p>Combining organic content, paid social and influencer marketing, with budgets allocated and campaigns optimised along the way.</p>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-headset"></i></div>
-        <h3>Technical Support</h3>
-        <p>Providing responsive IT support for staff, systems, and events to ensure smooth operations.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">90%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+        <div class="skill-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Paid Advertising</h3>
+        <p>Setting up campaigns in Meta Ads Manager: choosing objectives, building ads and configuring targeting for brand awareness and lead generation.</p>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
-        <h3>Graphic Design</h3>
-        <p>Creating visually appealing graphics and branding materials for marketing and communications.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">75%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="75"></div></div>
+        <div class="skill-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>Email Marketing</h3>
+        <p>Writing email sequences that nurture leads from first contact through to enquiry or booking.</p>
       </div>
       <div class="skill-card fade-in">
-        <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
-        <h3>Project Collaboration</h3>
-        <p>Working across teams to deliver practical technology solutions that enhance organizational efficiency.</p>
-        <div class="skill-bar-label"><span>Proficiency</span><span class="pct">88%</span></div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+        <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Analytics &amp; Data</h3>
+        <p>Brand audits, competitor and SWOT analysis, and campaign data, using my background as a data analyst to back decisions with numbers.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Projects &amp; Work Samples</h2>
+      <div class="section-line"></div>
+      <p>Strategy proposals, campaigns and hands-on tool work from my digital marketing training.</p>
+    </div>
+    <div class="projects-grid">
+
+      <article class="project-card featured fade-in">
+        <a class="project-thumb" href="images/stukent-results.jpg" target="_blank" rel="noopener">
+          <img src="images/stukent-results.jpg" alt="Stukent simulation results: 1,507,138 impressions against a 1,000,000 goal and $299,227 revenue against a $50,000 goal" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">Campaign Results</div>
+          <h3>Social Media Marketing Simulation</h3>
+          <div class="project-client">Stukent &middot; Buhi lifestyle brand</div>
+          <p>Developed and executed a simulated digital marketing strategy for Buhi using organic content, paid social media advertising and influencer marketing within a set budget.</p>
+          <div class="result-stats">
+            <div class="result-stat"><span class="num">1.5M+</span><span class="lbl">impressions vs 1M target</span></div>
+            <div class="result-stat"><span class="num">$299,227</span><span class="lbl">simulated revenue vs $50K target</span></div>
+            <div class="result-stat"><span class="num">100/100</span><span class="lbl">performance score</span></div>
+          </div>
+          <div class="project-tags"><span>Social Strategy</span><span>Budget Allocation</span><span>Campaign Optimisation</span><span>Influencer Marketing</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/toptech.jpg" target="_blank" rel="noopener">
+          <img src="images/toptech.jpg" alt="Toptech Ghana Digital Growth and Marketing Strategy cover slide" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">Capstone Project</div>
+          <h3>Digital Marketing Strategy &amp; Growth Proposal</h3>
+          <div class="project-client">Toptech Ghana</div>
+          <p>Evaluated Toptech Ghana's digital presence through a brand audit, competitor analysis, digital SWOT, audience research and customer journey mapping to find marketing gaps and growth opportunities.</p>
+          <p><strong>Objective:</strong> a practical, data-driven proposal to strengthen online presence, attract customers and support sustainable growth.</p>
+          <div class="project-tags"><span>SEO</span><span>Social Media</span><span>Content Strategy</span><span>Paid Ads</span><span>Lead Generation</span><span>Analytics</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/snowman.jpg" target="_blank" rel="noopener">
+          <img src="images/snowman.jpg" alt="What's Your Snowman Flavour? campaign title slide over ice cream display" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">TikTok Campaign</div>
+          <h3>&ldquo;What&rsquo;s Your Snowman Flavour?&rdquo;</h3>
+          <div class="project-client">Snowman Ghana &middot; simulated campaign</div>
+          <p>A campaign built to grow brand awareness, engagement and customer enquiries on TikTok, with a target of 20 enquiries within 7 days.</p>
+          <p>Covered audience research, content strategy, product photography, video scripting, social copywriting, email marketing and SEO planning.</p>
+          <div class="project-tags"><span>TikTok</span><span>Video Scripting</span><span>Copywriting</span><span>Photography</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/ashanti-seo.jpg" target="_blank" rel="noopener">
+          <img src="images/ashanti-seo.jpg" alt="Ashanti African Tours SEO and email marketing strategy" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">SEO &amp; Email</div>
+          <h3>SEO, Content &amp; Email Marketing Strategy</h3>
+          <div class="project-client">Ashanti African Tours</div>
+          <p>Keyword research in SEMrush, SEO content creation, customer journey mapping and a three-email sequence to attract travellers, nurture leads and encourage tour bookings.</p>
+          <p><strong>Objective:</strong> improve online visibility and convert website visitors into potential customers.</p>
+          <div class="project-tags"><span>SEMrush</span><span>SEO Content</span><span>Email Sequence</span><span>Customer Journey</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/keyword-research.jpg" target="_blank" rel="noopener">
+          <img src="images/keyword-research.jpg" alt="SEMrush keyword research for community-based tourism in Ghana" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">Keyword Research</div>
+          <h3>SEO Keyword Research</h3>
+          <div class="project-client">Ashanti African Tours</div>
+          <p>Used SEMrush to find keywords for promoting community-based tourism in Ghana, analysing search volume, keyword difficulty and search intent to build an SEO strategy aimed at international travellers.</p>
+          <div class="project-tags"><span>SEMrush</span><span>Search Intent</span><span>Organic Visibility</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/meta-ads.jpg" target="_blank" rel="noopener">
+          <img src="images/meta-ads.jpg" alt="Meta Ads Manager campaign setup for Dejava" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">Meta Business Suite</div>
+          <h3>Meta Ads Campaign Setup</h3>
+          <div class="project-client">Dejava &middot; mock campaign</div>
+          <p>Set up a mock brand awareness campaign in Meta Ads Manager during Meta Business Suite training: campaign objectives, ad creation and configuration. The campaign was a practice exercise and was not published.</p>
+          <div class="project-tags"><span>Meta Ads Manager</span><span>Brand Awareness</span><span>Ad Creation</span></div>
+        </div>
+      </article>
+
+      <article class="project-card fade-in">
+        <a class="project-thumb" href="images/canva.jpg" target="_blank" rel="noopener">
+          <img src="images/canva.jpg" alt="Canva workspace used to design the digital marketing portfolio" loading="lazy" />
+        </a>
+        <div class="project-body">
+          <div class="project-kicker">Design</div>
+          <h3>Graphic Design &amp; Content Creation</h3>
+          <div class="project-client">Canva</div>
+          <p>Designed my digital marketing portfolio in Canva, applying visual hierarchy, typography, layout and content organisation to produce clear, professional marketing materials.</p>
+          <div class="project-tags"><span>Canva</span><span>Visual Hierarchy</span><span>Typography</span><span>Layout</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">My Toolkit</div>
+      <h2 class="section-title">Tools I Work With</h2>
+      <div class="section-line"></div>
+      <p>The platforms I use for research, content, advertising and analysis.</p>
+    </div>
+    <div class="toolkit-grid fade-in">
+      <div class="tool"><i class="fab fa-meta"></i> Meta Business Suite</div>
+      <div class="tool"><i class="fab fa-google"></i> Google Ads</div>
+      <div class="tool"><i class="fas fa-chart-pie"></i> Google Analytics</div>
+      <div class="tool"><i class="fas fa-magnifying-glass"></i> SEMrush</div>
+      <div class="tool"><i class="fas fa-palette"></i> Canva</div>
+      <div class="tool"><i class="fas fa-image"></i> Photoshop</div>
+      <div class="tool"><i class="fas fa-video"></i> CapCut</div>
+      <div class="tool"><i class="fas fa-note-sticky"></i> Notion</div>
+      <div class="tool"><i class="fas fa-table"></i> Excel</div>
+      <div class="tool"><i class="fab fa-python"></i> Python</div>
+      <div class="tool"><i class="fas fa-database"></i> MySQL</div>
+      <div class="tool"><i class="fas fa-robot"></i> AI Tools</div>
     </div>
   </div>
 </section>
@@ -740,6 +927,10 @@
         <div class="school">Dahin-Sheli Junior High School</div>
       </div>
     </div>
+    <div class="cert-links fade-in">
+      <a href="https://drive.google.com/drive/folders/1hXVMFtnOiYIpKIz6hPWb4O-mAu_o4bMV?usp=drive_link" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-award"></i> View Certifications</a>
+      <a href="https://drive.google.com/file/d/1_pXt2zT7qzDXHTVWIDbULWT7OHAluk5N/view?usp=drive_link" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-file-lines"></i> View CV</a>
+    </div>
   </div>
 </section>
 
@@ -755,7 +946,7 @@
       <div class="contact-info fade-in">
         <p>
           I'm currently open to new opportunities and collaborations. Whether you have a project in mind,
-          need IT support, or just want to connect — feel free to reach out!
+          need help with your digital marketing, or just want to connect, feel free to reach out!
         </p>
         <div class="contact-items">
           <div class="contact-item">
@@ -819,7 +1010,7 @@
       <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
     </div>
-    <p>Designed &amp; Built with <span>&hearts;</span> &mdash; &copy; 2025 <span>Yacoub Mohammed Kamal-deen</span>. All rights reserved.</p>
+    <p>Designed &amp; Built with <span>&hearts;</span> &mdash; &copy; 2026 <span>Mohammed Kamal-deen Yacoub</span>. All rights reserved.</p>
   </div>
 </footer>
 
